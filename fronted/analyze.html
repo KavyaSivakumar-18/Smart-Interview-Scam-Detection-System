@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Analyze Message</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        background: #f4f4f4;
+      }
+
+      .container {
+        width: 700px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 0 10px gray;
+        margin-top: 50px;
+      }
+
+      textarea {
+        width: 100%;
+        height: 200px;
+      }
+
+      button {
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      #result {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Interview Scam Analyzer</h2>
+
+      <textarea id="msg"></textarea>
+
+      <br /><br />
+
+      <button onclick="analyze()">Analyze</button>
+
+      <div id="result"></div>
+    </div>
+
+    <script>
+      function analyze() {
+        let text = document.getElementById("msg").value.toLowerCase();
+
+        let risk = 0;
+
+        if (text.includes("fee")) risk += 40;
+
+        if (text.includes("payment")) risk += 30;
+
+        if (text.includes("urgent")) risk += 20;
+
+        if (text.includes("click here")) risk += 30;
+
+        if (risk >= 60) {
+          document.getElementById("result").innerHTML =
+            "⚠ HIGH RISK SCAM<br>Risk Score : " + risk + "%";
+        } else if (risk >= 30) {
+          document.getElementById("result").innerHTML =
+            "⚠ MEDIUM RISK<br>Risk Score : " + risk + "%";
+        } else {
+          document.getElementById("result").innerHTML = "✅ SAFE MESSAGE";
+        }
+      }
+    </script>
+  </body>
+</html>
